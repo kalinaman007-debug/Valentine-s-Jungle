@@ -1,0 +1,44 @@
+const tiger = document.getElementById("tiger");
+const question = document.getElementById("question");
+const choices = document.getElementById("choices");
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+// Start animation
+setTimeout(() => {
+  tiger.classList.add("jump");
+
+  setTimeout(() => {
+    question.style.display = "block";
+    choices.classList.remove("hidden");
+  }, 900);
+}, 1200);
+
+// No button dodges
+noBtn.addEventListener("mouseenter", () => {
+  const x = Math.random() * 220 - 110;
+  const y = Math.random() * 120 - 60;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+// Clicking No = bird defeated (non-graphic)
+noBtn.addEventListener("click", () => {
+  noBtn.style.transition = "1s";
+  noBtn.style.opacity = 0;
+  noBtn.style.transform = "translateY(200px) rotate(720deg)";
+});
+
+// Yes = win
+yesBtn.addEventListener("click", () => {
+  document.body.innerHTML = `
+    <div style="
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:40px;
+      background:#ff69b4;">
+      💖 BEST ANSWER EVER 💖
+    </div>
+  `;
+});
